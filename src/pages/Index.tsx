@@ -4,6 +4,7 @@ import { ExternalLink, Mail, Github, Linkedin, Twitter, GraduationCap, BookOpen,
 import { Link } from "react-router-dom";
 import TableOfContents from "@/components/TableOfContents";
 import SiteNav from "@/components/SiteNav";
+import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/ProjectCard";
 import { publishedResearch } from "@/data/projects";
 import profilePhoto from "@/assets/images/profile.png";
@@ -64,7 +65,7 @@ const Index = () => {
       <TableOfContents />
       <div className="container mx-auto px-4 py-12 max-w-6xl">
         {/* Hero Section with Photo */}
-        <header className="mb-16 animate-fade-in">
+        <header className="mb-16 animate-fade-in bg-grid-paper border border-border rounded-lg p-8 md:p-12">
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12">
             {/* Profile Photo */}
             <div className="flex-shrink-0">
@@ -79,12 +80,15 @@ const Index = () => {
 
             {/* Name, Title, and Contact */}
             <div className="flex-1 text-center md:text-left">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-3 bg-gradient-primary bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-normal mb-3 text-foreground">
                 Ivan Chulo
               </h1>
-              <h2 className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-light mb-6">
+              <h2 className="text-lg md:text-xl lg:text-2xl text-muted-foreground font-light mb-2">
                 Cognitive Scientist & AI Researcher
               </h2>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-6">
+                Interpretability · AI Safety · Mental Health
+              </p>
 
               {/* Contact Icons */}
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
@@ -109,7 +113,7 @@ const Index = () => {
         <section id="about-me" className="mb-16 animate-fade-in">
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-primary">About Me</h3>
+              <SectionHeading index="01" title="About Me" className="mb-6" />
               <div className="space-y-4 text-foreground leading-relaxed">
                 <p>
                   Hey, I'm Ivan. I'm a cognitive scientist and AI researcher based in Zagreb, Croatia, with an MA in Applied Cognitive Science. I currently work at Zscaler as a Staff Machine Learning Engineer in AI Red Team R&D. My work centers on figuring out how AI systems "think", especially when it comes to psychology, mental health, and making these models actually useful for people.
@@ -133,7 +137,7 @@ const Index = () => {
 
         {/* Published Research Section */}
         <section id="published-research" className="mb-16 animate-fade-in">
-          <h3 className="text-2xl font-semibold mb-8 text-primary">Published Research</h3>
+          <SectionHeading index="02" title="Published Research" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {publishedResearch.map((item, index) => (
               <ProjectCard
@@ -162,10 +166,10 @@ const Index = () => {
         <section id="skills" className="mb-16 animate-fade-in">
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-primary">Skills</h3>
+              <SectionHeading index="03" title="Skills" className="mb-6" />
               <div className="flex flex-wrap gap-2">
                 {skills.map((skill, index) => (
-                  <Badge key={index} variant="secondary" className="px-3 py-1 bg-secondary/70 hover:bg-secondary transition-colors duration-200">
+                  <Badge key={index} variant="secondary" className="px-3 py-1 font-mono text-xs font-normal bg-secondary/70 hover:bg-secondary transition-colors duration-200">
                     {skill}
                   </Badge>
                 ))}
@@ -178,7 +182,7 @@ const Index = () => {
         <section id="certifications" className="mb-16 animate-fade-in">
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-primary">Certifications</h3>
+              <SectionHeading index="04" title="Certifications" className="mb-6" />
               <div className="space-y-4">
                 {certifications.map((cert, index) => (
                   <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-colors duration-200">
@@ -207,7 +211,7 @@ const Index = () => {
         <div id="education-experience" className="grid gap-6 md:grid-cols-2 mb-16 animate-fade-in">
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-primary">Education</h3>
+              <SectionHeading index="05" title="Education" className="mb-6" />
               <div className="space-y-2">
                 <h4 className="font-semibold text-foreground">University of Zagreb (FER, FFZG), Croatia</h4>
                 <p className="text-muted-foreground">MA in Applied Cognitive Science</p>
@@ -218,7 +222,7 @@ const Index = () => {
 
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-primary">Experience</h3>
+              <SectionHeading index="06" title="Experience" className="mb-6" />
               <div className="space-y-6">
                 <div>
                   <h4 className="font-semibold text-foreground">Zscaler</h4>

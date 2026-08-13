@@ -1,4 +1,5 @@
 import SiteNav from "@/components/SiteNav";
+import SectionHeading from "@/components/SectionHeading";
 import ProjectCard from "@/components/ProjectCard";
 import TableOfContents from "@/components/TableOfContents";
 import { publishedResearch, research, devProjects } from "@/data/projects";
@@ -15,8 +16,8 @@ const Projects = () => {
       <SiteNav />
       <TableOfContents sections={tocSections} />
       <div className="container mx-auto px-4 py-12 max-w-6xl">
-        <header className="mb-12 animate-fade-in">
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 bg-gradient-primary bg-clip-text text-transparent">
+        <header className="mb-12 animate-fade-in bg-grid-paper border border-border rounded-lg p-8 md:p-12">
+          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-3 text-foreground">
             Projects
           </h1>
           <p className="text-muted-foreground text-lg">
@@ -25,7 +26,7 @@ const Projects = () => {
         </header>
 
         <section id="published-research" className="mb-16 animate-fade-in">
-          <h3 className="text-2xl font-semibold mb-8 text-primary">Published Research</h3>
+          <SectionHeading index="01" title="Published Research" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {publishedResearch.map((item, index) => (
               <ProjectCard
@@ -42,7 +43,7 @@ const Projects = () => {
         </section>
 
         <section id="research-projects" className="mb-16 animate-fade-in">
-          <h3 className="text-2xl font-semibold mb-8 text-primary">Research Projects</h3>
+          <SectionHeading index="02" title="Research Projects" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {research.map((item, index) => (
               <ProjectCard
@@ -56,7 +57,7 @@ const Projects = () => {
         </section>
 
         <section id="dev-projects" className="mb-16 animate-fade-in">
-          <h3 className="text-2xl font-semibold mb-8 text-primary">Dev Projects</h3>
+          <SectionHeading index="03" title="Dev Projects" />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {devProjects.map((project, index) => (
               <ProjectCard

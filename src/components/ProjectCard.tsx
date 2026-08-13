@@ -10,7 +10,7 @@ interface ProjectCardProps {
 const ProjectCard = ({ title, description, links }: ProjectCardProps) => (
   <Card className="bg-gradient-card border-border shadow-card hover:shadow-glow transition-all duration-300 group animate-scale-in">
     <CardContent className="p-6">
-      <h4 className="text-lg font-semibold mb-3 text-primary group-hover:text-accent transition-colors duration-200">
+      <h4 className="text-xl font-serif font-normal mb-3 text-foreground group-hover:text-primary transition-colors duration-200">
         {title}
       </h4>
       <p className="text-muted-foreground text-sm mb-4 leading-relaxed">

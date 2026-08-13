@@ -19,7 +19,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				roboto: ['Roboto', 'sans-serif'],
+				roboto: ['Inter', 'sans-serif'],
+				serif: ['Fraunces', 'Georgia', 'serif'],
+				mono: ['"JetBrains Mono"', 'monospace'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

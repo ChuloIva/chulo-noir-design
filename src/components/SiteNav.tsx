@@ -13,7 +13,7 @@ const SiteNav = () => {
       <div className="container mx-auto px-4 max-w-6xl flex items-center justify-between h-14">
         <Link
           to="/"
-          className="font-semibold text-primary hover:text-accent transition-colors duration-200"
+          className="font-serif text-lg text-foreground hover:text-primary transition-colors duration-200"
         >
           Ivan Chulo
         </Link>

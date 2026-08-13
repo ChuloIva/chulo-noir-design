@@ -2,47 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Professional dark theme design system with smooth animations */
+/* Warm editorial light theme — cream paper, ink text, terracotta accent */
 
 @layer base {
   :root {
-    /* Dark theme with high contrast */
-    --background: 220 15% 5%;
-    --foreground: 210 20% 95%;
+    /* Warm off-white paper background */
+    --background: 45 20% 98%;
+    --foreground: 194 18% 14%;
 
-    --card: 220 15% 8%;
-    --card-foreground: 210 20% 95%;
+    --card: 48 25% 96%;
+    --card-foreground: 194 18% 14%;
 
-    --popover: 220 15% 8%;
-    --popover-foreground: 210 20% 95%;
+    --popover: 45 20% 98%;
+    --popover-foreground: 194 18% 14%;
 
-    /* Electric blue accent for professional tech look */
-    --primary: 210 100% 65%;
-    --primary-foreground: 220 15% 5%;
+    /* Clay accent */
+    --primary: 14 56% 42%;
+    --primary-foreground: 50 25% 95%;
 
-    --secondary: 220 15% 12%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 48 20% 92%;
+    --secondary-foreground: 194 18% 14%;
 
-    --muted: 220 15% 10%;
-    --muted-foreground: 210 10% 60%;
+    --muted: 48 20% 93%;
+    --muted-foreground: 195 6% 38%;
 
-    --accent: 210 100% 65%;
-    --accent-foreground: 220 15% 5%;
+    /* Deeper clay for hover states */
+    --accent: 14 60% 32%;
+    --accent-foreground: 50 25% 95%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 210 20% 95%;
+    --destructive-foreground: 50 25% 95%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 12%;
-    --ring: 210 100% 65%;
+    --border: 45 12% 86%;
+    --input: 45 12% 86%;
+    --ring: 22 63% 47%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
     /* Custom gradients and effects */
-    --gradient-primary: linear-gradient(135deg, hsl(210 100% 65%), hsl(220 100% 75%));
-    --gradient-card: linear-gradient(145deg, hsl(220 15% 8%), hsl(220 15% 10%));
-    --shadow-glow: 0 0 40px hsl(210 100% 65% / 0.15);
-    --shadow-card: 0 8px 32px hsl(220 15% 2% / 0.5);
+    --gradient-primary: linear-gradient(135deg, hsl(194 18% 14%), hsl(194 14% 26%));
+    --gradient-card: linear-gradient(145deg, hsl(48 25% 97%), hsl(45 22% 95%));
+    --shadow-glow: 0 4px 24px hsl(22 63% 47% / 0.12);
+    --shadow-card: 0 1px 3px hsl(194 18% 14% / 0.06);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
@@ -108,5 +109,15 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Subtle graph-paper texture */
+  .bg-grid-paper {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.55) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 }
