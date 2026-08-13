@@ -352,7 +352,7 @@ const Index = () => {
                 <div>
                   <h4 className="font-semibold text-foreground">Zscaler</h4>
                   <p className="text-muted-foreground text-sm mb-2">Staff Machine Learning Engineer</p>
-                  <p className="text-sm text-muted-foreground italic mb-3">2025 - Present</p>
+                  <p className="text-sm text-muted-foreground italic mb-3">2026</p>
                   <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
                     <li>AI Red Team R&D — research and development of adversarial testing and red teaming methodologies for AI systems.</li>
                   </ul>
