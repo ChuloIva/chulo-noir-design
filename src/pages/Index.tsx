@@ -173,7 +173,7 @@ const Index = () => {
               <h3 className="text-2xl font-semibold mb-6 text-primary">About Me</h3>
               <div className="space-y-4 text-foreground leading-relaxed">
                 <p>
-                  Hey, I'm Ivan. I'm a cognitive scientist and AI researcher based in Zagreb, Croatia, with an MA in Applied Cognitive Science. My work centers on figuring out how AI systems "think", especially when it comes to psychology, mental health, and making these models actually useful for people.
+                  Hey, I'm Ivan. I'm a cognitive scientist and AI researcher based in Zagreb, Croatia, with an MA in Applied Cognitive Science. I currently work at Zscaler as a Staff Machine Learning Engineer in AI Red Team R&D. My work centers on figuring out how AI systems "think", especially when it comes to psychology, mental health, and making these models actually useful for people.
                 </p>
                 <p>
                   Most of my research sits at the intersection of machine learning and cognitive science, using mechanistic interpretability to explore model internals. I've investigated how models respond to psychological interventions based on self-determination theory, exploring whether they follow the same patterns as humans. In another project, I decomposed Theory of Mind abilities and analyzed what processing happens underneath using linear probes trained on model activations. This work was <a href="https://aaai.org/conference/aaai/aaai-26/workshop-program-list/#ws07" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent transition-colors underline">accepted at AAAI conference workshop</a>.
@@ -349,6 +349,14 @@ const Index = () => {
             <CardContent className="p-8">
               <h3 className="text-2xl font-semibold mb-6 text-primary">Experience</h3>
               <div className="space-y-6">
+                <div>
+                  <h4 className="font-semibold text-foreground">Zscaler</h4>
+                  <p className="text-muted-foreground text-sm mb-2">Staff Machine Learning Engineer</p>
+                  <p className="text-sm text-muted-foreground italic mb-3">2025 - Present</p>
+                  <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
+                    <li>AI Red Team R&D — research and development of adversarial testing and red teaming methodologies for AI systems.</li>
+                  </ul>
+                </div>
                 <div>
                   <h4 className="font-semibold text-foreground">Aurelia Global Wellness</h4>
                   <p className="text-muted-foreground text-sm mb-2">AI Engineer & Innovation Lead</p>
