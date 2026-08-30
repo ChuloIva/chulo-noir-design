@@ -9,7 +9,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { publishedResearch } from "@/data/projects";
 import profilePhoto from "@/assets/images/profile.png";
 
-const Index = () => {
+const CV = () => {
   const skills = [
     "Python", "Machine Learning", "Data Science", "Large Language Models (LLMs)",
     "Langchain", "LLM evaluation", "Prompt Engineering", "AI Safety", "AI Alignment",
@@ -42,11 +42,6 @@ const Index = () => {
       title: "Introduction to Digital Journalism - Reuters",
       date: "June 2022",
       url: "https://drive.google.com/drive/folders/1ihDoI83dROcQBqI_Jzz_1WIK2WgCVQd8?usp=drive_link"
-    },
-    {
-      title: "SQL - MySQL for Data Analytics and Business Intelligence - Udemy",
-      date: "Ongoing",
-      url: null
     }
   ];
 
@@ -162,56 +157,11 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Skills Section */}
-        <section id="skills" className="mb-16 animate-fade-in">
-          <Card className="bg-gradient-card border-border shadow-card">
-            <CardContent className="p-8">
-              <SectionHeading index="03" title="Skills" className="mb-6" />
-              <div className="flex flex-wrap gap-2">
-                {skills.map((skill, index) => (
-                  <Badge key={index} variant="secondary" className="px-3 py-1 font-mono text-xs font-normal bg-secondary/70 hover:bg-secondary transition-colors duration-200">
-                    {skill}
-                  </Badge>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
-        {/* Certifications Section */}
-        <section id="certifications" className="mb-16 animate-fade-in">
-          <Card className="bg-gradient-card border-border shadow-card">
-            <CardContent className="p-8">
-              <SectionHeading index="04" title="Certifications" className="mb-6" />
-              <div className="space-y-4">
-                {certifications.map((cert, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-colors duration-200">
-                    <div>
-                      <h4 className="font-medium text-foreground">{cert.title}</h4>
-                      <p className="text-sm text-muted-foreground">{cert.date}</p>
-                    </div>
-                    {cert.url && (
-                      <a
-                        href={cert.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:text-accent transition-colors duration-200"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-
         {/* Education & Experience */}
-        <div id="education-experience" className="grid gap-6 md:grid-cols-2 mb-16 animate-fade-in">
+        <div id="education-experience" className="grid gap-6 mb-16 animate-fade-in">
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <SectionHeading index="05" title="Education" className="mb-6" />
+              <SectionHeading index="03" title="Education" className="mb-6" />
               <div className="space-y-2">
                 <h4 className="font-semibold text-foreground">University of Zagreb (FER, FFZG), Croatia</h4>
                 <p className="text-muted-foreground">MA in Applied Cognitive Science</p>
@@ -222,7 +172,7 @@ const Index = () => {
 
           <Card className="bg-gradient-card border-border shadow-card">
             <CardContent className="p-8">
-              <SectionHeading index="06" title="Experience" className="mb-6" />
+              <SectionHeading index="04" title="Experience" className="mb-6" />
               <div className="space-y-6">
                 <div>
                   <h4 className="font-semibold text-foreground">Zscaler</h4>
@@ -255,13 +205,58 @@ const Index = () => {
           </Card>
         </div>
 
+        {/* Skills Section */}
+        <section id="skills" className="mb-16 animate-fade-in">
+          <Card className="bg-gradient-card border-border shadow-card">
+            <CardContent className="p-8">
+              <SectionHeading index="05" title="Skills" className="mb-6" />
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <Badge key={index} variant="secondary" className="px-3 py-1 font-mono text-xs font-normal bg-secondary/70 hover:bg-secondary transition-colors duration-200">
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* Certifications Section */}
+        <section id="certifications" className="mb-16 animate-fade-in">
+          <Card className="bg-gradient-card border-border shadow-card">
+            <CardContent className="p-8">
+              <SectionHeading index="06" title="Certifications" className="mb-6" />
+              <div className="space-y-4">
+                {certifications.map((cert, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-colors duration-200">
+                    <div>
+                      <h4 className="font-medium text-foreground">{cert.title}</h4>
+                      <p className="text-sm text-muted-foreground">{cert.date}</p>
+                    </div>
+                    {cert.url && (
+                      <a
+                        href={cert.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:text-accent transition-colors duration-200"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
         {/* Footer */}
         <footer className="text-center py-8 border-t border-border">
-          <p className="text-muted-foreground">&copy; 2025 Ivan Chulo</p>
+          <p className="text-muted-foreground">&copy; 2026 Ivan Chulo</p>
         </footer>
       </div>
     </div>
   );
 };
 
-export default Index;
+export default CV;

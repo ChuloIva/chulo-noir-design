@@ -120,4 +120,27 @@
       linear-gradient(90deg, hsl(var(--border) / 0.55) 1px, transparent 1px);
     background-size: 28px 28px;
   }
+
+  /* Generative flow-field behind the landing hero */
+  .hero-field {
+    animation: hf-breathe 26s ease-in-out infinite alternate;
+    transform-origin: 74% 34%;
+  }
+  .hero-field .hf-accent {
+    animation: hf-pulse 9s ease-in-out infinite alternate;
+  }
+  @keyframes hf-breathe {
+    from { transform: scale(1) rotate(0deg); }
+    to   { transform: scale(1.045) rotate(0.6deg); }
+  }
+  @keyframes hf-pulse {
+    from { stroke-opacity: 0.28; }
+    to   { stroke-opacity: 0.6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-field,
+    .hero-field .hf-accent {
+      animation: none;
+    }
+  }
 }

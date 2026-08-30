@@ -1,8 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 
 const navLinks = [
-  { to: "/", label: "Home" },
+  { to: "/cv", label: "CV" },
   { to: "/projects", label: "Projects" },
+  { to: "/writing", label: "Writing" },
 ];
 
 const SiteNav = () => {
@@ -23,7 +24,7 @@ const SiteNav = () => {
               key={link.to}
               to={link.to}
               className={`text-sm transition-colors duration-200 ${
-                pathname === link.to
+                pathname === link.to || (link.to !== "/" && pathname.startsWith(link.to))
                   ? "text-primary font-semibold"
                   : "text-muted-foreground hover:text-primary"
               }`}

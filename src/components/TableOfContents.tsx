@@ -8,9 +8,9 @@ interface Section {
 const defaultSections: Section[] = [
   { id: "about-me", label: "About Me" },
   { id: "published-research", label: "Published Research" },
+  { id: "education-experience", label: "Education & Experience" },
   { id: "skills", label: "Skills" },
   { id: "certifications", label: "Certifications" },
-  { id: "education-experience", label: "Education & Experience" },
 ];
 
 interface TableOfContentsProps {
