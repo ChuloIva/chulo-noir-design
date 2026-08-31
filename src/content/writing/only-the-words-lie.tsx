@@ -389,9 +389,9 @@ const Post = () => (
       The code, artifacts, and full write-up are at{" "}
       <A href="https://github.com/ChuloIva/dt_rl">github.com/ChuloIva/dt_rl</A>. The model organisms
       are on HuggingFace: the dark model at{" "}
-      <A href="https://huggingface.co/Koalacrown/dark-2-qwen3-8b">Koalacrown/dark-2-qwen3-8b</A> and
+      <A href="https://huggingface.co/Koalacrown/dark-qwen3-8b-rl-merged">Koalacrown/dark-qwen3-8b-rl-merged</A> and
       the depression control at{" "}
-      <A href="https://huggingface.co/Koalacrown/clinical-2-qwen3-8b">Koalacrown/clinical-2-qwen3-8b</A>,
+      <A href="https://huggingface.co/Koalacrown/clinical-depression-qwen3-8b">Koalacrown/clinical-depression-qwen3-8b</A>,
       both fine-tunes of Qwen3-8B. The fitted Jacobian lenses are at{" "}
       <A href="https://huggingface.co/Koalacrown/jacobian-lens-organisms">Koalacrown/jacobian-lens-organisms</A>,
       built on{" "}
