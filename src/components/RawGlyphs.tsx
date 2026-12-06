@@ -384,15 +384,17 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
             setAutoT(progressRef.current);
           }
         } else {
-          // Very slow ambient burn as loss approaches asymptotic floor (~105s full run)
-          const speed = 0.011 - progressRef.current * 0.005;
+          // Fast initial descent that decelerates exponentially up to the title (~t=0.30),
+          // then settles into the slow ambient crawl toward the asymptotic floor
+          const t = progressRef.current;
+          const speed = 0.28 * Math.exp(-t / 0.095) + (0.009 - t * 0.0035);
           progressRef.current += dt * speed;
           if (progressRef.current >= 0.94) {
             progressRef.current = 0.94;
             holdUntil = now + 4000;
             lastEmit = now;
             setAutoT(progressRef.current);
-          } else if (now - lastEmit >= 40) {
+          } else if (now - lastEmit >= 16) {
             lastEmit = now;
             setAutoT(progressRef.current);
           }
