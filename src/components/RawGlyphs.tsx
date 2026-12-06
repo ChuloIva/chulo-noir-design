@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 /* Minimal technical SVG glyphs, hairline rules, side margin patterning, and darkroom plates. */
 
@@ -323,32 +323,93 @@ export const ScaleRule = () => (
 
 /* Full-bleed borderless darkroom masthead:
    - Stretches edge-to-edge, dissolving into bg-background and connecting with the side margins
-   - Hosts the title & nav directly over the quiet surface band
-   - Scrubs a live layer probe cursor (L00 -> L32) on pointer move */
+   - Animates a slow training-loss curve burning down from high loss to convergence
+   - Pointer move scrubs the live step & loss cursor directly */
 export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
-  const [probeT, setProbeT] = useState<number>(0.52);
-  const [hovering, setHovering] = useState(false);
+  const [autoT, setAutoT] = useState<number>(0.06);
+  const [hoverT, setHoverT] = useState<number | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const progressRef = useRef<number>(0.06);
+  const isHoveringRef = useRef<boolean>(false);
 
   const W = 1440;
   const H = 310;
 
-  // Deterministic divergence curve y(t) shared between SVG path and live cursor dot
-  const divergeY = useCallback((t: number) => {
-    const split = 1 / (1 + Math.exp(-(t - 0.42) * 12));
-    return (
-      46 +
-      split * 176 +
-      Math.sin(t * 22) * 2.2 * split -
-      Math.exp(-Math.pow((t - 0.72) / 0.11, 2)) * 28
-    );
+  // Deterministic loss curve y(t): high on left (y≈34), steep initial drop,
+  // brief plateau/grokking inflection around t≈0.38, burning down to noisy floor (y≈232).
+  const lossY = useCallback((t: number) => {
+    const decay = Math.exp(-3.4 * t);
+    const plateau = Math.exp(-Math.pow((t - 0.36) / 0.11, 2)) * 22;
+    const dip = Math.exp(-Math.pow((t - 0.72) / 0.14, 2)) * 10;
+    const jitter =
+      (Math.sin(t * 95) * 4.2 +
+        Math.cos(t * 163) * 2.4 +
+        Math.sin(t * 271) * 1.4) *
+      (0.35 + 0.65 * Math.exp(-1.4 * t));
+    return 232 - decay * 194 - plateau + dip + jitter;
   }, []);
 
-  const surfaceY = useCallback((t: number) => {
-    return 46 + Math.sin(t * 16) * 1.2 + Math.cos(t * 35) * 0.45;
+  // Smoothed EMA trace of the same loss curve (no mini-batch jitter)
+  const emaY = useCallback((t: number) => {
+    const decay = Math.exp(-3.4 * t);
+    const plateau = Math.exp(-Math.pow((t - 0.36) / 0.11, 2)) * 22;
+    const dip = Math.exp(-Math.pow((t - 0.72) / 0.14, 2)) * 10;
+    return 232 - decay * 194 - plateau + dip;
   }, []);
 
-  const { ridges, surfacePath, divergePath } = useMemo(() => {
-    const cols = 180;
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      progressRef.current = 0.76;
+      setAutoT(0.76);
+      return;
+    }
+
+    let lastTime = performance.now();
+    let lastEmit = lastTime;
+    let holdUntil = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!isHoveringRef.current) {
+        if (holdUntil > 0) {
+          if (now >= holdUntil) {
+            progressRef.current = 0.03;
+            holdUntil = 0;
+            lastEmit = now;
+            setAutoT(progressRef.current);
+          }
+        } else {
+          // Very slow ambient burn as loss approaches asymptotic floor (~105s full run)
+          const speed = 0.011 - progressRef.current * 0.005;
+          progressRef.current += dt * speed;
+          if (progressRef.current >= 0.94) {
+            progressRef.current = 0.94;
+            holdUntil = now + 4000;
+            lastEmit = now;
+            setAutoT(progressRef.current);
+          } else if (now - lastEmit >= 40) {
+            lastEmit = now;
+            setAutoT(progressRef.current);
+          }
+        }
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const { ridges, emaPath, lossPath, lossAreaPath } = useMemo(() => {
+    const cols = 220;
     const rows = 18;
     const ridgeList: { d: string; opacity: number; accent: boolean }[] = [];
 
@@ -376,44 +437,53 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
       const isAccent = r === 10;
       ridgeList.push({
         d: pts.join(" "),
-        opacity: isAccent ? 0.88 : 0.14 + (r / rows) * 0.24,
+        opacity: isAccent ? 0.55 : 0.12 + (r / rows) * 0.2,
         accent: isAccent,
       });
     }
 
-    const sPts: string[] = [];
-    const dPts: string[] = [];
+    const ePts: string[] = [];
+    const lPts: string[] = [];
     for (let c = 0; c <= cols; c++) {
       const t = c / cols;
       const x = t * W;
-      sPts.push(`${c === 0 ? "M" : "L"}${x.toFixed(1)} ${surfaceY(t).toFixed(1)}`);
-      dPts.push(`${c === 0 ? "M" : "L"}${x.toFixed(1)} ${divergeY(t).toFixed(1)}`);
+      ePts.push(`${c === 0 ? "M" : "L"}${x.toFixed(1)} ${emaY(t).toFixed(1)}`);
+      lPts.push(`${c === 0 ? "M" : "L"}${x.toFixed(1)} ${lossY(t).toFixed(1)}`);
     }
+
+    const lPath = lPts.join(" ");
+    const areaPath = `${lPath} L${W} ${H} L0 ${H} Z`;
 
     return {
       ridges: ridgeList,
-      surfacePath: sPts.join(" "),
-      divergePath: dPts.join(" "),
+      emaPath: ePts.join(" "),
+      lossPath: lPath,
+      lossAreaPath: areaPath,
     };
-  }, [divergeY, surfaceY]);
+  }, [emaY, lossY]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const raw = (e.clientX - rect.left) / rect.width;
-    setProbeT(Math.max(0.04, Math.min(0.96, raw)));
-    if (!hovering) setHovering(true);
+    const clamped = Math.max(0.03, Math.min(0.96, raw));
+    isHoveringRef.current = true;
+    progressRef.current = clamped;
+    setHoverT(clamped);
   };
 
   const handlePointerLeave = () => {
-    setHovering(false);
-    setProbeT(0.52);
+    isHoveringRef.current = false;
+    setHoverT(null);
   };
 
-  const px = probeT * W;
-  const pyDiv = divergeY(probeT);
-  const pySurf = surfaceY(probeT);
-  const layerNum = Math.round(probeT * 32);
-  const gapNats = ((pyDiv - pySurf) / 176) * 2.4;
+  const hovering = hoverT !== null;
+  const activeT = hoverT ?? autoT;
+  const px = activeT * W;
+  const pyLoss = lossY(activeT);
+  const pyEma = emaY(activeT);
+  const stepK = activeT * 12.8;
+  // Map y (34..232) -> realistic cross-entropy loss (3.40..0.38)
+  const lossVal = Math.max(0.32, 0.38 + ((232 - pyLoss) / 198) * 3.02);
 
   return (
     <section
@@ -441,8 +511,8 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
 
             {/* Vertical dissolve: crisp through middle, fades smoothly to 0 at bottom */}
             <linearGradient id="mh-fade-v" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="white" stopOpacity="0.65" />
-              <stop offset="18%" stopColor="white" stopOpacity="1" />
+              <stop offset="0%" stopColor="white" stopOpacity="0.68" />
+              <stop offset="16%" stopColor="white" stopOpacity="1" />
               <stop offset="72%" stopColor="white" stopOpacity="0.92" />
               <stop offset="100%" stopColor="white" stopOpacity="0" />
             </linearGradient>
@@ -450,9 +520,16 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
             {/* Subtle horizontal edge blend so it flows right into the side margins */}
             <linearGradient id="mh-fade-h" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="white" stopOpacity="0.25" />
-              <stop offset="12%" stopColor="white" stopOpacity="0.95" />
-              <stop offset="88%" stopColor="white" stopOpacity="0.95" />
+              <stop offset="10%" stopColor="white" stopOpacity="0.95" />
+              <stop offset="90%" stopColor="white" stopOpacity="0.95" />
               <stop offset="100%" stopColor="white" stopOpacity="0.25" />
+            </linearGradient>
+
+            {/* Under-curve ember wash that burns down with the loss */}
+            <linearGradient id="loss-ember-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.16" />
+              <stop offset="65%" stopColor="hsl(var(--primary))" stopOpacity="0.03" />
+              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
             </linearGradient>
 
             <mask id="mh-mask-v">
@@ -462,22 +539,28 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
               <rect width={W} height={H} fill="url(#mh-fade-h)" />
             </mask>
 
-            {/* Subtle warm ember glow tracking the live probe cursor */}
+            {/* Progressive clip revealing the burned loss curve up to the live step */}
+            <clipPath id="loss-burn-clip">
+              <rect x="0" y="0" width={px} height={H} />
+            </clipPath>
+
+            {/* Subtle warm ember glow tracking the burning frontier */}
             <radialGradient
               id="probe-halo"
               cx={px}
-              cy={pyDiv}
-              r="140"
+              cy={pyLoss}
+              r="155"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={hovering ? 0.2 : 0.11} />
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity={hovering ? 0.28 : 0.2} />
+              <stop offset="45%" stopColor="hsl(var(--primary))" stopOpacity="0.06" />
               <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
             </radialGradient>
           </defs>
 
           <g mask="url(#mh-mask-v)">
             <g mask="url(#mh-mask-h)">
-              {/* Vertical layer gridlines across full viewport */}
+              {/* Vertical step gridlines across full viewport */}
               {[180, 360, 540, 720, 900, 1080, 1260].map((x) => (
                 <line
                   key={x}
@@ -492,52 +575,65 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
                 />
               ))}
 
-              {/* Surface datum separator */}
+              {/* Asymptotic floor datum */}
               <line
                 x1="0"
-                y1="64"
+                y1="234"
                 x2={W}
-                y2="64"
+                y2="234"
                 stroke="hsl(var(--border))"
                 strokeWidth="0.75"
+                strokeDasharray="3 4"
                 opacity="0.55"
               />
 
-              {/* Live probe subtle radial glow */}
-              <rect width={W} height={H} fill="url(#probe-halo)" />
-
-              {/* Calm surface trace */}
-              <path
-                d={surfacePath}
-                fill="none"
-                stroke="hsl(var(--foreground))"
-                strokeWidth="1"
-                strokeOpacity="0.5"
-              />
-
-              {/* Stacked latent residual ridges */}
+              {/* Stacked loss-landscape ridges */}
               {ridges.map((r, i) => (
                 <path
                   key={i}
                   d={r.d}
                   fill="none"
                   stroke={r.accent ? "hsl(var(--primary))" : "hsl(var(--foreground))"}
-                  strokeWidth={r.accent ? "1.15" : "0.75"}
+                  strokeWidth={r.accent ? "1" : "0.75"}
                   strokeOpacity={r.opacity}
                 />
               ))}
 
-              {/* Diverging terracotta probe curve */}
+              {/* Faint unburned future trajectory ghost */}
               <path
-                d={divergePath}
+                d={emaPath}
                 fill="none"
-                stroke="hsl(var(--primary))"
-                strokeWidth="1.3"
-                strokeDasharray="4 3"
-                strokeOpacity="0.88"
+                stroke="hsl(var(--foreground))"
+                strokeWidth="0.9"
+                strokeDasharray="3 4"
+                strokeOpacity="0.16"
               />
 
-              {/* Interactive live vertical probe cursor & gap bracket */}
+              {/* Burned portion of the loss curve + warm ember under-wash */}
+              <g clipPath="url(#loss-burn-clip)">
+                <path d={lossAreaPath} fill="url(#loss-ember-fill)" />
+                {/* Raw noisy stochastic loss trace */}
+                <path
+                  d={lossPath}
+                  fill="none"
+                  stroke="hsl(var(--primary))"
+                  strokeWidth="1.05"
+                  strokeOpacity="0.52"
+                />
+                {/* Smoothed EMA loss descent */}
+                <path
+                  d={emaPath}
+                  fill="none"
+                  stroke="hsl(var(--primary))"
+                  strokeWidth="1.7"
+                  strokeOpacity="0.92"
+                />
+              </g>
+
+              {/* Live burning ember radial glow */}
+              <rect width={W} height={H} fill="url(#probe-halo)" />
+
+              {/* Live vertical step cursor */}
               <line
                 x1={px}
                 y1="14"
@@ -548,35 +644,26 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
                 strokeOpacity={hovering ? 0.65 : 0.35}
                 strokeDasharray="2 3"
               />
-              {/* Gap line between surface and latent at current layer */}
-              <line
-                x1={px}
-                y1={pySurf}
-                x2={px}
-                y2={pyDiv}
-                stroke="hsl(var(--primary))"
-                strokeWidth="1.2"
-                strokeOpacity={hovering ? 0.9 : 0.55}
-              />
+
+              {/* Burning tip dot & ember rings */}
               <circle
                 cx={px}
-                cy={pySurf}
-                r="2.2"
-                fill="hsl(var(--background))"
-                stroke="hsl(var(--foreground))"
-                strokeWidth="1"
-                opacity="0.85"
-              />
-              <circle cx={px} cy={pyDiv} r="3.4" fill="hsl(var(--primary))" />
-              <circle
-                cx={px}
-                cy={pyDiv}
-                r={hovering ? "10" : "8"}
+                cy={pyEma}
+                r={hovering ? "13" : "10"}
                 fill="none"
                 stroke="hsl(var(--primary))"
                 strokeWidth="0.8"
-                strokeOpacity={hovering ? 0.6 : 0.38}
+                strokeOpacity={hovering ? 0.55 : 0.35}
               />
+              <circle
+                cx={px}
+                cy={pyEma}
+                r="5.2"
+                fill="hsl(var(--primary))"
+                fillOpacity="0.28"
+              />
+              <circle cx={px} cy={pyEma} r="3.2" fill="hsl(var(--primary))" />
+              <circle cx={px} cy={pyEma} r="1.3" fill="hsl(var(--foreground))" />
 
               {/* Subtle analog grain */}
               <rect
@@ -604,7 +691,7 @@ export const LatentMasthead = ({ children }: { children: React.ReactNode }) => {
       <div className="relative z-10 mx-auto max-w-[68ch] px-6 pt-28 sm:pt-36 md:pt-44">
         <div className="flex justify-end font-mono text-[10px] tracking-[0.14em] uppercase mb-3">
           <span className="text-primary/90 tabular-nums">
-            L{String(layerNum).padStart(2, "0")} · Δ {gapNats.toFixed(2)} nats
+            STEP {stepK.toFixed(1).padStart(4, "0")}K · LOSS {lossVal.toFixed(3)}
           </span>
         </div>
         {children}

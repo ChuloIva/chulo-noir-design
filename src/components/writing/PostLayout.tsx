@@ -80,14 +80,14 @@ const PostLayout = ({ meta, children }: PostLayoutProps) => {
           )}
 
           {meta.tags && meta.tags.length > 0 && (
-            <p className="font-mono text-[11px] text-muted-foreground/80 mt-5 mb-7">
+            <div className="flex flex-wrap items-center gap-y-1 font-mono text-[11px] text-muted-foreground/80 mt-5 mb-7">
               {meta.tags.map((t, i) => (
-                <span key={t}>
+                <span key={t} className="inline-flex items-center">
                   {t}
                   {i < meta.tags!.length - 1 && <span className="mx-1.5">·</span>}
                 </span>
               ))}
-            </p>
+            </div>
           )}
 
           <ScaleRule />

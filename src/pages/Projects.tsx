@@ -34,9 +34,9 @@ const ProjectList = ({ items }: { items: ProjectEntry[] }) => (
           {item.description}
         </p>
 
-        <p className="font-mono text-xs text-muted-foreground mt-2.5">
+        <div className="flex flex-wrap items-center gap-y-1 font-mono text-xs text-muted-foreground mt-2.5">
           {item.links.map((l, i) => (
-            <span key={l.label}>
+            <span key={l.label} className="inline-flex items-center">
               {l.to ? (
                 <Link to={l.to} className={linkClass}>
                   {l.label}
@@ -54,7 +54,7 @@ const ProjectList = ({ items }: { items: ProjectEntry[] }) => (
               {i < item.links.length - 1 && <span className="mx-2">·</span>}
             </span>
           ))}
-        </p>
+        </div>
       </article>
     ))}
   </div>

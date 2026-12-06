@@ -91,14 +91,14 @@ const Writing = () => {
                 </p>
 
                 {meta.tags && meta.tags.length > 0 && (
-                  <p className="font-mono text-[11px] text-muted-foreground/75 mt-3">
+                  <div className="flex flex-wrap items-center gap-y-1 font-mono text-[11px] text-muted-foreground/75 mt-3">
                     {meta.tags.map((t, idx) => (
-                      <span key={t}>
+                      <span key={t} className="inline-flex items-center">
                         {t}
                         {idx < meta.tags!.length - 1 && <span className="mx-1.5">·</span>}
                       </span>
                     ))}
-                  </p>
+                  </div>
                 )}
               </Link>
             </article>

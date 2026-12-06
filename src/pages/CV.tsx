@@ -319,9 +319,9 @@ const CV = () => {
                   <p className="text-sm text-foreground/80 leading-relaxed mt-1.5">
                     {pub.summary}
                   </p>
-                  <p className="font-mono text-xs text-muted-foreground mt-2">
+                  <div className="flex flex-wrap items-center gap-y-1 font-mono text-xs text-muted-foreground mt-2">
                     {pub.links.map((l, i) => (
-                      <span key={l.label}>
+                      <span key={l.label} className="inline-flex items-center">
                         {"to" in l && l.to ? (
                           <Link to={l.to} className={linkClass}>
                             {l.label}
@@ -332,7 +332,7 @@ const CV = () => {
                         {i < pub.links.length - 1 && <span className="mx-2">·</span>}
                       </span>
                     ))}
-                  </p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -348,16 +348,16 @@ const CV = () => {
                 <div className="font-mono text-xs text-muted-foreground pt-0.5">
                   {group.label}
                 </div>
-                <p className="font-mono text-xs leading-relaxed text-foreground/90">
+                <div className="flex flex-wrap items-center gap-y-1 font-mono text-xs leading-relaxed text-foreground/90">
                   {group.items.map((item, i) => (
-                    <span key={item}>
+                    <span key={item} className="inline-flex items-center">
                       {item}
                       {i < group.items.length - 1 && (
                         <span className="mx-2 text-muted-foreground/60">·</span>
                       )}
                     </span>
                   ))}
-                </p>
+                </div>
               </div>
             ))}
           </div>
@@ -368,14 +368,16 @@ const CV = () => {
           <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
             Contact &amp; Elsewhere
           </h2>
-          <p className="font-mono text-xs leading-loose text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 sm:gap-x-0 sm:gap-y-1.5 font-mono text-xs text-muted-foreground">
             {externals.map((e, i) => (
-              <span key={e.label}>
+              <span key={e.label} className="inline-flex items-center">
                 <Ext href={e.href}>{e.label}</Ext>
-                {i < externals.length - 1 && <span className="mx-2">/</span>}
+                {i < externals.length - 1 && (
+                  <span className="hidden sm:inline mx-2">/</span>
+                )}
               </span>
             ))}
-          </p>
+          </div>
         </section>
 
         <footer className="font-mono text-[11px] text-muted-foreground/70">

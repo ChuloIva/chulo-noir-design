@@ -193,9 +193,9 @@ const Home = () => {
           <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground mb-3">
             Elsewhere
           </h2>
-          <p className="font-mono text-xs leading-loose text-muted-foreground">
+          <div className="grid grid-cols-3 gap-x-4 gap-y-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-0 sm:gap-y-1.5 font-mono text-xs text-muted-foreground">
             {externals.map((e, i) => (
-              <span key={e.label}>
+              <span key={e.label} className="inline-flex items-center">
                 <a
                   href={e.href}
                   target={e.href.startsWith("mailto") ? "_self" : "_blank"}
@@ -204,10 +204,12 @@ const Home = () => {
                 >
                   {e.label}
                 </a>
-                {i < externals.length - 1 && <span className="mx-2">/</span>}
+                {i < externals.length - 1 && (
+                  <span className="hidden sm:inline mx-2">/</span>
+                )}
               </span>
             ))}
-          </p>
+          </div>
         </section>
 
         <footer className="font-mono text-[11px] text-muted-foreground/70">
