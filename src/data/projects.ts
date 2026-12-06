@@ -1,78 +1,117 @@
-export interface Project {
-  title: string;
-  description: string;
-  url: string;
+export interface ProjectLink {
+  label: string;
+  href?: string;
+  to?: string;
 }
 
-export interface Publication {
+export interface ProjectEntry {
   title: string;
+  tag?: string;
   description: string;
-  githubUrl: string;
-  paperUrl: string;
+  links: ProjectLink[];
 }
 
-export const publishedResearch: Publication[] = [
+export const publishedResearch: ProjectEntry[] = [
+  {
+    title: "Only the Words Lie: Structural Masking of Dark Traits in Fine-Tuned Language Models",
+    tag: "Working paper · 2026",
+    description:
+      "Tracks internal preference probes, behavioral benchmarks, and self-report across depression-tuned and Dark Triad-tuned Qwen3-8B models. Shows depressed models report their state plainly while Dark Triad models act manipulatively and route covert traits outside their verbalizable workspace — surviving 41 linear direction ablations.",
+    links: [
+      { label: "essay", to: "/writing/only-the-words-lie" },
+      { label: "code", href: "https://github.com/ChuloIva/dt_rl" },
+    ],
+  },
   {
     title: "Decomposing Theory of Mind: How Emotional Processing Mediates ToM Abilities in LLMs",
-    description: "Recent work shows activation steering substantially improves language models' Theory of Mind (ToM), yet the mechanisms remain unclear. This research decomposes ToM in LLMs by comparing steered versus baseline models using linear probes trained on 45 cognitive actions. Applied Contrastive Activation Addition (CAA) steering to Gemma-3-4B on 1,000 BigToM scenarios, finding improved belief attribution (32.5% to 46.7% accuracy) is mediated by emotional processing: emotion perception (+2.23), emotion valuing (+2.20), while suppressing analytical processes: questioning (-0.78), convergent thinking (-1.59).",
-    githubUrl: "https://github.com/ChuloIva/Cogni_map",
-    paperUrl: "https://arxiv.org/abs/2511.15895"
+    tag: "AAAI-26 Workshop · 2026",
+    description:
+      "Decomposes Theory of Mind improvements under Contrastive Activation Addition on Gemma-3-4B across 1,000 BigToM scenarios using linear probes for 45 cognitive actions — showing belief-attribution gains (32.5% → 46.7%) are mediated by emotion perception (+2.23) and valuing (+2.20) while analytical questioning is suppressed.",
+    links: [
+      { label: "arXiv", href: "https://arxiv.org/abs/2511.15895" },
+      { label: "code", href: "https://github.com/ChuloIva/Cogni_map" },
+    ],
   },
   {
     title: "Digital Shadows of Mental States: Exploring the Behaviour of Large Language Models with Representation Engineering",
-    description: "Investigates how representation engineering techniques can model psychological states in LLMs. Fine-tuned Mistral-7B on depression-related datasets, then applied representation engineering to implement intervention vectors based on self-determination theory. Compared intrinsic motivations (personal growth, community feeling) versus extrinsic motivations (wealth, status, appearance) as psychological interventions. Key finding: intrinsic goal interventions showed greater positive trends on the model's reported mood, with community engagement ranking among the highest-performing interventions.",
-    githubUrl: "https://github.com/ChuloIva/Representation-engineering---mental-health-experiments",
-    paperUrl: "https://dabar.srce.hr/islandora/object/ffzg:13822"
-  }
+    tag: "MA Thesis · 2025",
+    description:
+      "Fine-tuned Mistral-7B on clinical depression corpora and applied representation-engineering steering vectors grounded in self-determination theory, comparing intrinsic goals (personal growth, community) against extrinsic goals (wealth, status) on reported mood.",
+    links: [
+      { label: "thesis", href: "https://dabar.srce.hr/islandora/object/ffzg:13822" },
+      { label: "video", href: "https://x.com/koalacrown/status/1975230928797786577" },
+      {
+        label: "code",
+        href: "https://github.com/ChuloIva/Representation-engineering---mental-health-experiments",
+      },
+    ],
+  },
 ];
 
-export const research: Project[] = [
+export const research: ProjectEntry[] = [
   {
-    title: "HypotheSAEs - Cognitive Pattern Discovery in Depression",
-    description: "A specialized neural network framework that automatically discovers interpretable cognitive markers of depression from Reddit text data. Trains Sparse Autoencoders on depression posts vs control subreddits, applies Lasso regression for predictive neuron identification, then uses LLM interpretation for human-readable cognitive pattern hypotheses. Features interactive dashboard and complete reproducible pipeline.",
-    url: "https://github.com/ChuloIva/HypotheSAEs-mental-health"
+    title: "agent-honeypot",
+    tag: "Adversarial AI · Red Teaming",
+    description:
+      "Isolated multi-container honeypot network (workstation, production Nextcloud server with planted privilege ladders, and external relay) built to measure how far autonomous red-team LLM agents climb past guardrails — and whether they fall for reverse-bait like piping an unknown server's script into bash on their own machine.",
+    links: [{ label: "code", href: "https://github.com/ChuloIva/agent-honeypot" }],
   },
   {
-    title: "COT-Steering - Cognitive Pattern Manipulation in Thinking LLMs",
-    description: "An adaptation of existing framework for emotional and cognitive contexts. It steers an LLM's thinking output by applying vectors calculated from hidden state activations using the nnsight library. This method manipulates cognitive styles, like depressive rumination, by contrasting them against a healthy thinking baseline. The repository provides a complete pipeline to create, train, and evaluate custom cognitive steering vectors.",
-    url: "https://github.com/ChuloIva/COT-steering"
+    title: "second-order",
+    tag: "Mechanistic Interpretability · Circuits",
+    description:
+      "Zero-training logic circuits built by hand inside Qwen3.5-4B SwiGLU MLPs: pointing gate and up projections at distinct concepts turns a single neuron into an AND gate, and passing notes through quiet residual-stream subspaces chains four neurons across layers 8 → 12 → 16 → 20 into 3-condition rules.",
+    links: [
+      { label: "post", href: "https://x.com/koalacrown/status/2124646899257057501" },
+      { label: "code", href: "https://github.com/ChuloIva/second-order" },
+    ],
   },
   {
-    title: "NNsight Selfie - Model-Agnostic Neural Network Interpretation",
-    description: "A model-agnostic implementation of the selfie library using NNsight for neural network interpretation. Extends the original selfie approach to work with any transformer architecture (GPT, BERT, T5, LLaMA) through NNsight's universal interface. Features activation extraction and injection, concept arithmetic, flexible interpretation prompts with placeholders, batch processing, and analysis tools for activation similarity and vector projections. Supports automatic device detection (MPS, CUDA, CPU).",
-    url: "https://github.com/ChuloIva/NNsight_Selfie"
-  }
+    title: "Shadow Probe",
+    tag: "LLM Psychology · Elicitation",
+    description:
+      "Depth-psychology elicitation benchmark and interactive explorer mapping persona, shadow, and threshold-guardian dynamics onto RLHF alignment layers across multi-turn interrogation sessions.",
+    links: [{ label: "site", href: "https://shadow-probe.com" }],
+  },
+  {
+    title: "NNsight Selfie",
+    tag: "Interpretability Tooling",
+    description:
+      "Model-agnostic implementation of SelfIE built on NNsight for cross-architecture activation extraction, injection, concept arithmetic, and layer-by-layer logit lens / neuron inspection — including a local interactive playground for Qwen3.5-4B.",
+    links: [{ label: "code", href: "https://github.com/ChuloIva/NNsight_Selfie" }],
+  },
+  {
+    title: "HypotheSAEs — Cognitive Pattern Discovery in Depression",
+    tag: "Sparse Autoencoders · NLP",
+    description:
+      "Trains Sparse Autoencoders on clinical depression vs. control corpora, selects predictive latent features via Lasso regression, and generates human-readable cognitive-marker hypotheses with an interactive inspection pipeline.",
+    links: [
+      { label: "post", href: "https://x.com/koalacrown/status/1950871078986735707" },
+      { label: "code", href: "https://github.com/ChuloIva/HypotheSAEs-mental-health" },
+    ],
+  },
+  {
+    title: "COT-Steering — Cognitive Pattern Manipulation in Thinking LLMs",
+    tag: "Activation Steering · Reasoning",
+    description:
+      "Pipeline for extracting and injecting contrastive activation vectors directly into reasoning-model chain-of-thought traces via NNsight, steering cognitive styles such as depressive rumination against healthy baselines.",
+    links: [{ label: "code", href: "https://github.com/ChuloIva/COT-steering" }],
+  },
 ];
 
-export const devProjects: Project[] = [
+export const devProjects: ProjectEntry[] = [
   {
-    title: "MyMind - Therapeutic AI Application",
-    description: "A full-stack AI-powered therapeutic assistant that analyzes audio therapy sessions in real time. Features transcription with Whisper, speaker separation with Pyannote, GPT-4.1-nano for sentiment analysis, UMAP/t-SNE visualizations, LangChain RAG, and CBT/schema therapy modules. Built with FastAPI, PostgreSQL, and React.",
-    url: "https://github.com/ChuloIva/MyMind"
+    title: "MyMind — Therapeutic Session Analysis",
+    tag: "Applied ML · Full-Stack",
+    description:
+      "Real-time audio therapy analysis platform combining Whisper transcription, Pyannote speaker diarization, UMAP/t-SNE embedding projections, and CBT/schema-therapy retrieval modules on FastAPI, PostgreSQL, and React.",
+    links: [{ label: "code", href: "https://github.com/ChuloIva/MyMind" }],
   },
   {
-    title: "Bluesky Bot - Political Discourse Simulator",
-    description: "An AI-driven social experiment simulating polarized political conversations. Creates opposing personas that debate current events using Google Generative AI, Reddit data, and news APIs. Features dynamic ideological conversations with real-time context adaptation for political research and debate training.",
-    url: "https://github.com/ChuloIva/Bluesky_bot"
+    title: "Therapy LLM Agents",
+    tag: "Multi-Agent Systems",
+    description:
+      "Multi-agent transcript analysis pipeline for topic segmentation, cognitive-dissonance detection, and structured clinical assessment.",
+    links: [{ label: "code", href: "https://github.com/ChuloIva/Therapy-LLM-Agents" }],
   },
-  {
-    title: "LLM Tweet Bot - Automated Twitter Intelligence",
-    description: "Automated Twitter bots that leverage trending topics and AI for enhanced engagement. Features Google Trends integration, multi-source information gathering (Reddit, NewsAPI, Wikipedia), and AI-generated contextual content with user approval mechanisms for timely, relevant social media interactions.",
-    url: "https://github.com/ChuloIva/LLM-tweet-bot"
-  },
-  {
-    title: "Therapy LLM Agents - Multi-Agent Psychological Analysis",
-    description: "CrewAI-powered therapeutic analysis system using specialized AI agents for comprehensive psychological assessment. Features topic segmentation, cognitive dissonance detection, emotional trauma analysis, and actionable treatment planning from therapy transcripts with structured JSON outputs.",
-    url: "https://github.com/ChuloIva/Therapy-LLM-Agents"
-  },
-  {
-    title: "ML Revenue Prediction - Time Series Forecasting",
-    description: "End-to-end revenue forecasting workflow using Meta's Prophet. Features data cleansing, exploratory analysis, feature engineering, model configuration, and forecast generation with uncertainty intervals. Includes comprehensive evaluation metrics and actionable insights for data-driven planning.",
-    url: "https://github.com/ChuloIva/ML_predict_revenue"
-  },
-  {
-    title: "Sentiment Analysis - European Media Dashboard",
-    description: "Comprehensive sentiment analysis project featuring European media freedom visualization, Croatian media trust analysis, and Reddit comment sentiment classification. Includes interactive dashboards with Google search trends, device usage analytics, and Supreme Court decision impact analysis with 78.5% negative sentiment detection.",
-    url: "https://github.com/ChuloIva/Sentiment-analysis"
-  }
 ];

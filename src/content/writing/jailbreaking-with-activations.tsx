@@ -1,5 +1,5 @@
 import type { PostMeta } from "@/data/writing";
-import { P, Lead, H2, UL, OL, Code, Em, Figure, Callout, Stat, StatRow, Sample } from "@/components/writing/Prose";
+import { P, Lead, H2, UL, OL, Code, Em, Figure, Callout, Sample } from "@/components/writing/Prose";
 
 export const meta: PostMeta = {
   slug: "jailbreaking-with-activations",
@@ -37,12 +37,6 @@ const Post = () => (
         It does not quote harmful payloads.
       </P>
     </Callout>
-
-    <StatRow>
-      <Stat value="0.52 / 0.39" label="within vs cross-family token overlap" />
-      <Stat value="3" label="mechanistic axes: H, J, R" />
-      <Stat value="3 / 3" label="pilot prompts flipped (tiny-n)" />
-    </StatRow>
 
     <H2 id="premise" index="01">The premise</H2>
     <P>

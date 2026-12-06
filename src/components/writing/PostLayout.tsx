@@ -1,7 +1,6 @@
 import { ReactNode, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
+import { MarginPattern, ScaleRule } from "@/components/RawGlyphs";
 import TableOfContents from "@/components/TableOfContents";
 import type { PostMeta } from "@/data/writing";
 
@@ -9,6 +8,9 @@ interface PostLayoutProps {
   meta: PostMeta;
   children: ReactNode;
 }
+
+const linkClass =
+  "text-primary underline decoration-primary/45 underline-offset-[3px] hover:decoration-primary hover:text-accent transition-colors";
 
 const PostLayout = ({ meta, children }: PostLayoutProps) => {
   useEffect(() => {
@@ -21,51 +23,85 @@ const PostLayout = ({ meta, children }: PostLayoutProps) => {
   }, [meta.title]);
 
   return (
-    <div className="min-h-screen bg-background font-roboto">
-      <SiteNav />
+    <div className="relative min-h-screen bg-background font-roboto text-foreground selection:bg-primary/25">
+      <MarginPattern />
       {meta.sections && meta.sections.length > 0 && <TableOfContents sections={meta.sections} />}
 
-      <div className="container mx-auto px-4 py-12 max-w-6xl">
-        <Link
-          to="/writing"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors mb-6"
-        >
-          <ArrowLeft className="h-4 w-4" /> All writing
-        </Link>
+      <main className="relative z-10 mx-auto max-w-[68ch] px-6 pt-12 md:pt-16 pb-14 md:pb-20">
+        {/* Top Masthead */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-8 mb-6 border-b border-border">
+          <Link
+            to="/"
+            className="font-serif text-2xl md:text-3xl font-normal tracking-tight hover:text-primary transition-colors"
+          >
+            Ivan Chulo
+          </Link>
+          <nav className="font-mono text-xs text-muted-foreground flex items-center gap-2">
+            <Link to="/" className={linkClass}>
+              home
+            </Link>
+            <span>/</span>
+            <Link to="/writing" className={linkClass}>
+              writing
+            </Link>
+            <span>/</span>
+            <Link to="/projects" className={linkClass}>
+              projects
+            </Link>
+            <span>/</span>
+            <Link to="/cv" className={linkClass}>
+              cv
+            </Link>
+          </nav>
+        </div>
 
-        <header className="mb-14 animate-fade-in bg-grid-paper border border-border rounded-lg p-8 md:p-12">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-4">
-            {meta.kind} · {meta.date} · {meta.readingTime} min read
-          </p>
-          <h1 className="text-4xl md:text-5xl font-serif font-normal leading-[1.1] text-foreground mb-4 max-w-3xl">
+        {/* Essay Header */}
+        <header className="pb-7 mb-10">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+              {meta.kind} · {meta.date} · {meta.readingTime} min read
+            </p>
+            <Link
+              to="/writing"
+              className="font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+            >
+              ← all writing
+            </Link>
+          </div>
+
+          <h1 className="font-serif text-3xl md:text-[2.65rem] font-normal leading-[1.12] tracking-[-0.015em] text-foreground mb-4">
             {meta.title}
           </h1>
+
           {meta.subtitle && (
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-snug">{meta.subtitle}</p>
+            <p className="font-serif text-[1.14rem] md:text-[1.24rem] text-muted-foreground leading-[1.5]">
+              {meta.subtitle}
+            </p>
           )}
-          {meta.tags && (
-            <div className="flex flex-wrap gap-2 mt-6">
-              {meta.tags.map((t) => (
-                <span
-                  key={t}
-                  className="font-mono text-xs text-muted-foreground border border-border rounded px-2 py-1 bg-background/60"
-                >
+
+          {meta.tags && meta.tags.length > 0 && (
+            <p className="font-mono text-[11px] text-muted-foreground/80 mt-5 mb-7">
+              {meta.tags.map((t, i) => (
+                <span key={t}>
                   {t}
+                  {i < meta.tags!.length - 1 && <span className="mx-1.5">·</span>}
                 </span>
               ))}
-            </div>
+            </p>
           )}
+
+          <ScaleRule />
         </header>
 
-        <article className="mx-auto max-w-3xl animate-fade-in">{children}</article>
+        <article>{children}</article>
 
-        <footer className="mt-20 text-center py-8 border-t border-border">
-          <Link to="/writing" className="text-primary hover:text-accent transition-colors">
-            ← Back to all writing
+        <footer className="mt-16 pt-7 border-t border-border flex flex-wrap items-baseline justify-between gap-4 font-mono text-[11px] text-muted-foreground/75">
+          <Link to="/writing" className={linkClass}>
+            ← back to writing
           </Link>
-          <p className="text-muted-foreground mt-4">&copy; 2026 Ivan Chulo</p>
+          <span>© 2026 Ivan Chulo · Zagreb, HR</span>
         </footer>
-      </div>
+      </main>
     </div>
   );
 };

@@ -5,27 +5,19 @@ interface Section {
   label: string;
 }
 
-const defaultSections: Section[] = [
-  { id: "about-me", label: "About Me" },
-  { id: "published-research", label: "Published Research" },
-  { id: "education-experience", label: "Education & Experience" },
-  { id: "skills", label: "Skills" },
-  { id: "certifications", label: "Certifications" },
-];
-
 interface TableOfContentsProps {
-  sections?: Section[];
+  sections: Section[];
 }
 
-const TableOfContents = ({ sections = defaultSections }: TableOfContentsProps) => {
-  const [activeSection, setActiveSection] = useState<string>("");
+const TableOfContents = ({ sections }: TableOfContentsProps) => {
+  const [activeSection, setActiveSection] = useState<string>(sections[0]?.id ?? "");
 
   useEffect(() => {
-    // IntersectionObserver callback
-    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
-      // Find the entry with the highest intersection ratio
-      const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+    if (!sections.length) return;
+    setActiveSection(sections[0].id);
 
+    const handleIntersection = (entries: IntersectionObserverEntry[]) => {
+      const visibleEntries = entries.filter((entry) => entry.isIntersecting);
       if (visibleEntries.length > 0) {
         const mostVisible = visibleEntries.reduce((prev, current) =>
           current.intersectionRatio > prev.intersectionRatio ? current : prev
@@ -34,34 +26,19 @@ const TableOfContents = ({ sections = defaultSections }: TableOfContentsProps) =
       }
     };
 
-    // Create observer with configuration
-    const observerOptions: IntersectionObserverInit = {
-      root: null, // viewport
-      rootMargin: "-100px 0px -50%", // Top offset for header, bottom for early detection
-      threshold: [0, 0.5, 1], // Multiple thresholds for better detection
-    };
-
-    const observer = new IntersectionObserver(handleIntersection, observerOptions);
-
-    // Observe all sections
-    sections.forEach((section) => {
-      const element = document.getElementById(section.id);
-      if (element) {
-        observer.observe(element);
-      }
+    const observer = new IntersectionObserver(handleIntersection, {
+      root: null,
+      rootMargin: "-100px 0px -55%",
+      threshold: [0, 0.5, 1],
     });
 
-    // Set initial active section
-    const firstSection = document.getElementById(sections[0].id);
-    if (firstSection && !activeSection) {
-      setActiveSection(sections[0].id);
-    }
+    sections.forEach((section) => {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    });
 
-    // Cleanup
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [sections]);
 
   const handleNavClick = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -72,26 +49,29 @@ const TableOfContents = ({ sections = defaultSections }: TableOfContentsProps) =
 
   return (
     <nav
-      className="fixed left-0 top-48 hidden lg:block w-60 pl-8 pr-4 z-10"
+      className="fixed left-6 top-44 hidden xl:block w-52 z-20"
       aria-label="Table of Contents"
     >
-      <div className="space-y-2">
-        {sections.map((section) => {
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/65 mb-3 pl-3">
+        Contents
+      </p>
+      <div className="space-y-1 border-l border-border">
+        {sections.map((section, idx) => {
           const isActive = activeSection === section.id;
           return (
             <button
               key={section.id}
               onClick={() => handleNavClick(section.id)}
               aria-current={isActive ? "true" : undefined}
-              className={`
-                w-full text-left py-2 text-sm transition-colors duration-200
-                ${
-                  isActive
-                    ? "text-primary font-semibold border-l-2 border-primary pl-4"
-                    : "text-muted-foreground hover:text-primary pl-4"
-                }
-              `}
+              className={`w-full text-left py-1.5 pl-3 pr-2 font-mono text-[11px] leading-snug transition-colors -ml-px border-l ${
+                isActive
+                  ? "text-primary border-primary"
+                  : "text-muted-foreground/80 hover:text-foreground border-transparent"
+              }`}
             >
+              <span className="text-muted-foreground/55 mr-1.5 tabular-nums">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
               {section.label}
             </button>
           );

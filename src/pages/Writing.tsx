@@ -1,67 +1,114 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import SiteNav from "@/components/SiteNav";
+import { MarginPattern, ScaleRule } from "@/components/RawGlyphs";
 import { posts } from "@/data/writing";
 
+const linkClass =
+  "text-primary underline decoration-primary/45 underline-offset-[3px] hover:decoration-primary hover:text-accent transition-colors";
+
 const Writing = () => {
+  useEffect(() => {
+    document.title = "Writing — Ivan Chulo";
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background font-roboto">
-      <SiteNav />
-      <div className="container mx-auto px-4 py-12 max-w-6xl">
-        <header className="mb-12 animate-fade-in bg-grid-paper border border-border rounded-lg p-8 md:p-12">
-          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-3 text-foreground">Writing</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            Research notes and essays — what the experiments actually showed, with the figures.
+    <div className="relative min-h-screen bg-background font-roboto text-foreground selection:bg-primary/25">
+      <MarginPattern />
+
+      <main className="relative z-10 mx-auto max-w-[68ch] px-6 pt-12 md:pt-16 pb-14 md:pb-20">
+        <header className="pb-6 mb-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <Link
+              to="/"
+              className="font-serif text-3xl md:text-4xl font-normal tracking-tight hover:text-primary transition-colors"
+            >
+              Ivan Chulo
+            </Link>
+            <nav className="font-mono text-xs text-muted-foreground flex items-center gap-2">
+              <Link to="/" className={linkClass}>
+                home
+              </Link>
+              <span>/</span>
+              <span className="text-foreground">writing</span>
+              <span>/</span>
+              <Link to="/projects" className={linkClass}>
+                projects
+              </Link>
+              <span>/</span>
+              <Link to="/cv" className={linkClass}>
+                cv
+              </Link>
+            </nav>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground mt-2 mb-6">
+            writing · research notes and essays, with the figures
           </p>
+          <ScaleRule />
         </header>
 
-        <div className="space-y-6 animate-fade-in">
+        <section className="divide-y divide-border mb-12">
           {posts.map(({ meta }, i) => (
-            <Link
-              key={meta.slug}
-              to={`/writing/${meta.slug}`}
-              className="group block bg-gradient-card border border-border rounded-lg shadow-card hover:shadow-glow transition-all duration-300 overflow-hidden"
-            >
-              <div className="grid md:grid-cols-[1fr_280px]">
-                <div className="p-6 md:p-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-3">
-                    {String(i + 1).padStart(2, "0")} · {meta.kind} · {meta.date}
-                    {meta.draft && " · draft"}
-                  </p>
-                  <h2 className="text-2xl md:text-3xl font-serif font-normal text-foreground group-hover:text-primary transition-colors mb-2 leading-tight">
-                    {meta.title}
-                  </h2>
-                  {meta.subtitle && (
-                    <p className="text-muted-foreground mb-4 leading-snug">{meta.subtitle}</p>
-                  )}
-                  <p className="text-foreground/80 text-[0.95rem] leading-relaxed mb-5">{meta.teaser}</p>
-                  <div className="flex items-center justify-between gap-4 flex-wrap">
-                    <div className="flex flex-wrap gap-2">
-                      {meta.tags?.map((t) => (
-                        <span key={t} className="font-mono text-xs text-muted-foreground border border-border rounded px-2 py-0.5">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-2 text-primary text-sm font-medium">
-                      {meta.readingTime} min read <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </div>
-                </div>
-                {meta.cover && (
-                  <div className="hidden md:block border-l border-border bg-white">
-                    <img src={meta.cover} alt="" className="w-full h-full object-cover" loading="lazy" />
-                  </div>
-                )}
-              </div>
-            </Link>
-          ))}
-        </div>
+            <article key={meta.slug} className={i === 0 ? "pb-8" : "py-8"}>
+              <Link to={`/writing/${meta.slug}`} className="group block">
+                <div className="grid sm:grid-cols-[1fr_8.5rem] gap-5 items-start">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground mb-2">
+                      <span className="text-primary/85">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mx-2">·</span>
+                      {meta.kind}
+                      <span className="mx-2">·</span>
+                      {meta.date}
+                      <span className="mx-2">·</span>
+                      {meta.readingTime} min
+                      {meta.draft && <span className="ml-2 text-primary">[draft]</span>}
+                    </p>
 
-        <footer className="text-center py-8 mt-16 border-t border-border">
-          <p className="text-muted-foreground">&copy; 2026 Ivan Chulo</p>
+                    <h2 className="font-serif text-2xl font-normal leading-snug text-primary underline decoration-primary/40 underline-offset-[4px] group-hover:decoration-primary group-hover:text-accent transition-colors">
+                      {meta.title}
+                    </h2>
+
+                    {meta.subtitle && (
+                      <p className="text-sm text-foreground/85 leading-relaxed mt-2">
+                        {meta.subtitle}
+                      </p>
+                    )}
+                  </div>
+
+                  {meta.cover && (
+                    <div className="hidden sm:block w-full h-20 border border-border bg-[#0d0c0b] overflow-hidden shrink-0 mt-1">
+                      <img
+                        src={meta.cover}
+                        alt=""
+                        loading="lazy"
+                        className="w-full h-full object-cover invert hue-rotate-180 opacity-75 group-hover:opacity-100 transition-opacity"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <p className="text-sm text-muted-foreground leading-relaxed mt-3">
+                  {meta.teaser}
+                </p>
+
+                {meta.tags && meta.tags.length > 0 && (
+                  <p className="font-mono text-[11px] text-muted-foreground/75 mt-3">
+                    {meta.tags.map((t, idx) => (
+                      <span key={t}>
+                        {t}
+                        {idx < meta.tags!.length - 1 && <span className="mx-1.5">·</span>}
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        <footer className="border-t border-border pt-7 font-mono text-[11px] text-muted-foreground/70">
+          © 2026 Ivan Chulo · Zagreb, HR
         </footer>
-      </div>
+      </main>
     </div>
   );
 };

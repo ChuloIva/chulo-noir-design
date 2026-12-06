@@ -20,7 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
 				roboto: ['Inter', 'sans-serif'],
-				serif: ['Fraunces', 'Georgia', 'serif'],
+				serif: ['Newsreader', 'Georgia', 'serif'],
 				mono: ['"JetBrains Mono"', 'monospace'],
 			},
 			colors: {

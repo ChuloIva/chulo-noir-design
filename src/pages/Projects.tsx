@@ -1,79 +1,136 @@
-import SiteNav from "@/components/SiteNav";
-import SectionHeading from "@/components/SectionHeading";
-import ProjectCard from "@/components/ProjectCard";
-import TableOfContents from "@/components/TableOfContents";
-import { publishedResearch, research, devProjects } from "@/data/projects";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { MarginPattern, ScaleRule } from "@/components/RawGlyphs";
+import { publishedResearch, research, devProjects, type ProjectEntry } from "@/data/projects";
 
-const tocSections = [
-  { id: "published-research", label: "Published Research" },
-  { id: "research-projects", label: "Research Projects" },
-  { id: "dev-projects", label: "Dev Projects" },
-];
+const linkClass =
+  "text-primary underline decoration-primary/45 underline-offset-[3px] hover:decoration-primary hover:text-accent transition-colors";
+
+const SectionLabel = ({ index, title }: { index: string; title: string }) => (
+  <div className="flex items-baseline gap-3 mb-5">
+    <span className="font-mono text-[11px] text-primary/85">{index}</span>
+    <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+      {title}
+    </h2>
+  </div>
+);
+
+const ProjectList = ({ items }: { items: ProjectEntry[] }) => (
+  <div className="space-y-7">
+    {items.map((item) => (
+      <article key={item.title}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-serif text-xl font-normal text-foreground leading-snug">
+            {item.title}
+          </h3>
+          {item.tag && (
+            <span className="font-mono text-[11px] text-muted-foreground/80 shrink-0">
+              {item.tag}
+            </span>
+          )}
+        </div>
+
+        <p className="text-sm text-foreground/85 leading-relaxed mt-2">
+          {item.description}
+        </p>
+
+        <p className="font-mono text-xs text-muted-foreground mt-2.5">
+          {item.links.map((l, i) => (
+            <span key={l.label}>
+              {l.to ? (
+                <Link to={l.to} className={linkClass}>
+                  {l.label}
+                </Link>
+              ) : (
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  {l.label}
+                </a>
+              )}
+              {i < item.links.length - 1 && <span className="mx-2">·</span>}
+            </span>
+          ))}
+        </p>
+      </article>
+    ))}
+  </div>
+);
 
 const Projects = () => {
+  useEffect(() => {
+    document.title = "Projects — Ivan Chulo";
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background font-roboto">
-      <SiteNav />
-      <TableOfContents sections={tocSections} />
-      <div className="container mx-auto px-4 py-12 max-w-6xl">
-        <header className="mb-12 animate-fade-in bg-grid-paper border border-border rounded-lg p-8 md:p-12">
-          <h1 className="text-4xl md:text-5xl font-serif font-normal mb-3 text-foreground">
-            Projects
-          </h1>
-          <p className="text-muted-foreground text-lg">
-            Research, interpretability experiments, and applied AI systems.
+    <div className="relative min-h-screen bg-background font-roboto text-foreground selection:bg-primary/25">
+      <MarginPattern />
+
+      <main className="relative z-10 mx-auto max-w-[68ch] px-6 pt-12 md:pt-16 pb-14 md:pb-20">
+        <header className="pb-6 mb-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <Link
+              to="/"
+              className="font-serif text-3xl md:text-4xl font-normal tracking-tight hover:text-primary transition-colors"
+            >
+              Ivan Chulo
+            </Link>
+            <nav className="font-mono text-xs text-muted-foreground flex items-center gap-2">
+              <Link to="/" className={linkClass}>
+                home
+              </Link>
+              <span>/</span>
+              <Link to="/writing" className={linkClass}>
+                writing
+              </Link>
+              <span>/</span>
+              <span className="text-foreground">projects</span>
+              <span>/</span>
+              <Link to="/cv" className={linkClass}>
+                cv
+              </Link>
+            </nav>
+          </div>
+          <p className="font-mono text-xs text-muted-foreground mt-2 mb-6">
+            projects · papers, interpretability experiments, and adversarial harnesses
           </p>
+          <ScaleRule />
         </header>
 
-        <section id="published-research" className="mb-16 animate-fade-in">
-          <SectionHeading index="01" title="Published Research" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {publishedResearch.map((item, index) => (
-              <ProjectCard
-                key={index}
-                title={item.title}
-                description={item.description}
-                links={[
-                  { label: "View on GitHub", href: item.githubUrl },
-                  { label: "Read Paper", href: item.paperUrl },
-                ]}
-              />
-            ))}
-          </div>
+        <section id="published-research" className="mb-11">
+          <SectionLabel index="01" title="Published & Working Papers" />
+          <ProjectList items={publishedResearch} />
         </section>
 
-        <section id="research-projects" className="mb-16 animate-fade-in">
-          <SectionHeading index="02" title="Research Projects" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {research.map((item, index) => (
-              <ProjectCard
-                key={index}
-                title={item.title}
-                description={item.description}
-                links={[{ label: "View on GitHub", href: item.url }]}
-              />
-            ))}
-          </div>
+        <section id="research-projects" className="border-t border-border pt-8 mb-11">
+          <SectionLabel index="02" title="Research, Harnesses & Tooling" />
+          <ProjectList items={research} />
         </section>
 
-        <section id="dev-projects" className="mb-16 animate-fade-in">
-          <SectionHeading index="03" title="Dev Projects" />
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {devProjects.map((project, index) => (
-              <ProjectCard
-                key={index}
-                title={project.title}
-                description={project.description}
-                links={[{ label: "View on GitHub", href: project.url }]}
-              />
-            ))}
-          </div>
+        <section id="applied-projects" className="border-t border-border pt-8 mb-12">
+          <SectionLabel index="03" title="Earlier Applied Systems" />
+          <ProjectList items={devProjects} />
+          <p className="font-mono text-xs text-muted-foreground mt-6">
+            Older experiments and smaller repositories on{" "}
+            <a
+              href="https://github.com/ChuloIva"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              github.com/ChuloIva
+            </a>
+            .
+          </p>
         </section>
 
-        <footer className="text-center py-8 border-t border-border">
-          <p className="text-muted-foreground">&copy; 2026 Ivan Chulo</p>
+        <footer className="border-t border-border pt-7 font-mono text-[11px] text-muted-foreground/70">
+          © 2026 Ivan Chulo · Zagreb, HR
         </footer>
-      </div>
+      </main>
     </div>
   );
 };

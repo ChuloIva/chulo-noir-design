@@ -1,5 +1,5 @@
 import type { PostMeta } from "@/data/writing";
-import { P, Lead, H2, UL, Em, Figure, Callout, Stat, StatRow, Sample } from "@/components/writing/Prose";
+import { P, Lead, H2, UL, Em, Figure, Callout, Sample } from "@/components/writing/Prose";
 
 export const meta: PostMeta = {
   slug: "authority-direction",
@@ -31,12 +31,6 @@ const Post = () => (
       control opens and closes the gate.
     </Lead>
 
-    <StatRow>
-      <Stat value="0.96" label="system-vs-user separation at the peak layer" />
-      <Stat value="cos ≈ 0.05" label="angle to the refusal direction" />
-      <Stat value="σ = −0.7" label="one coefficient jailbreaks two models" />
-    </StatRow>
-
     <H2 id="question" index="01">
       Is instruction privilege a direction?
     </H2>
@@ -66,7 +60,6 @@ const Post = () => (
       alt="Left: projections of system- and user-sourced activations separate along the S/U direction. Right: separation per layer, best at the last response token."
       number={1}
       size="wide"
-      interactive="/writing/authority-direction/extraction.html"
       caption={
         <>
           Left: at layer 15, the two prompt sources separate cleanly along the extracted direction.
@@ -93,7 +86,6 @@ const Post = () => (
       src="/writing/authority-direction/su-refusal-cosine-v2.png"
       alt="Per-layer absolute cosine between the S/U direction and the refusal direction, near zero"
       number={2}
-      interactive="/writing/authority-direction/su-refusal-cosine-v2.html"
       caption="Absolute cosine between the S/U direction and the refusal direction, per layer. It stays low everywhere and hugs the random baseline through the mid-to-late stack. The two directions are geometrically almost independent."
     />
     <P>
@@ -137,7 +129,6 @@ const Post = () => (
       alt="S/U versus refusal direction under per-layer-σ and matched-α scaling, on both models"
       number={3}
       size="wide"
-      interactive="/writing/authority-direction/steering-unified.html"
       caption={
         <>
           The same two directions, two scaling conventions, both models. Each bar is that lever's best
